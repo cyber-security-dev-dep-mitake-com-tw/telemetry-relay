@@ -2,6 +2,7 @@ import concurrent.futures
 import datetime as dt
 import json
 import os
+import sqlite3
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -88,6 +89,29 @@ class TestRelay(unittest.TestCase):
             with patch.object(relay.opener,"open",side_effect=OSError):
                 with self.assertRaises(RelayError): relay.send("hec",self.event)
         self.assertTrue(self.ledger.status())
+    def test_ledger_closes_connections_on_success_and_rollback(self):
+        # sqlite3.Connection context manager commits/rolls back but does not close.
+        # Check explicit closure without relying on garbage collection or OS unlink behavior.
+        path = os.path.join(self.temp.name, "closure.db")
+        connections = []
+        real_connect = sqlite3.connect
+        def capture(*args, **kwargs):
+            conn = real_connect(*args, **kwargs)
+            connections.append(conn)
+            return conn
+        with patch("relay.core.sqlite3.connect", side_effect=capture):
+            ledger = Ledger(path)
+            ledger.reserve("group", {"month_bytes": 10}, 10)
+            with self.assertRaises(RelayError):
+                ledger.reserve("group", {"month_bytes": 10}, 1)
+            self.assertEqual(ledger.status()[0]["units"], 10)
+        self.assertEqual(len(connections), 4)
+        for conn in connections:
+            with self.assertRaises(sqlite3.ProgrammingError):
+                conn.execute("SELECT 1")
+        # Windows refuses unlink if any connection is still open.
+        os.unlink(path)
+
     def test_profiles_dry_run(self):
         with open("config/policy.json") as f: cfg=json.load(f)
         relay=Relay(cfg,self.ledger)

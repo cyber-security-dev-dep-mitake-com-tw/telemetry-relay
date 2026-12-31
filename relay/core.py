@@ -1,6 +1,7 @@
 """Agentless, single-node telemetry relay with pre-send persistent quota admission."""
 import base64
 import datetime as dt
+from contextlib import closing
 import json
 import math
 import os
@@ -174,7 +175,7 @@ class Ledger:
     """All reserves commit before network I/O, no refund on uncertain outcomes."""
     def __init__(self, path):
         self.path = path
-        with sqlite3.connect(path) as db:
+        with closing(sqlite3.connect(path)) as db, db:
             db.execute("CREATE TABLE IF NOT EXISTS usage (bucket TEXT, period TEXT, units INTEGER NOT NULL, PRIMARY KEY(bucket,period))")
             db.execute("CREATE TABLE IF NOT EXISTS series (bucket TEXT, period TEXT, label TEXT, PRIMARY KEY(bucket,period,label))")
 
@@ -184,7 +185,7 @@ class Ledger:
         measurements = {"day_bytes": (day, amount), "month_bytes": (month, amount),
                         "lifetime_bytes": ("all", amount), "month_events": (month, 1),
                         "day_events": (day, 1)}
-        with sqlite3.connect(self.path, timeout=15) as db:
+        with closing(sqlite3.connect(self.path, timeout=15)) as db, db:
             db.execute("BEGIN IMMEDIATE")
             for key, (period, cost) in measurements.items():
                 if key not in limits: continue
@@ -201,7 +202,7 @@ class Ledger:
                 if n > limits["month_series"]: raise RelayError("quota exceeded: month_series")
 
     def status(self):
-        with sqlite3.connect(self.path) as db:
+        with closing(sqlite3.connect(self.path)) as db, db:
             return [{"bucket": a, "period": b, "units": c} for a,b,c in db.execute("SELECT * FROM usage ORDER BY bucket,period")]
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
