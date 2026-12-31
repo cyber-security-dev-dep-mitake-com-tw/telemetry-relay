@@ -1,0 +1,7 @@
+.env
+.git
+*.sqlite3*
+__pycache__
+infra
+tests
+config/policy.local.json

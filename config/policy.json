@@ -1,0 +1,472 @@
+{
+  "budgets": {
+    "grafana-logs": {
+      "month_bytes": 40000000000,
+      "day_bytes": 1000000000
+    },
+    "grafana-traces": {
+      "month_bytes": 40000000000,
+      "day_bytes": 1000000000
+    },
+    "grafana-metrics": {
+      "month_bytes": 2000000000,
+      "month_series": 5000,
+      "month_events": 2000000
+    },
+    "axiom": {
+      "month_bytes": 100000000000,
+      "lifetime_bytes": 15000000000,
+      "month_series": 1000
+    },
+    "cribl": {
+      "day_bytes": 100000000000,
+      "month_series": 1000
+    },
+    "newrelic": {
+      "month_bytes": 70000000000,
+      "day_bytes": 2000000000,
+      "month_series": 1000
+    },
+    "honeycomb-events": {
+      "month_bytes": 4000000000,
+      "month_events": 10000000
+    },
+    "honeycomb-metrics": {
+      "month_bytes": 4000000000,
+      "month_events": 50000000,
+      "month_series": 1000
+    },
+    "betterstack": {
+      "month_bytes": 100000000,
+      "month_series": 100,
+      "day_bytes": 5000000
+    },
+    "splunk-free": {
+      "day_bytes": 200000000
+    },
+    "alloy": {
+      "day_bytes": 100000000
+    },
+    "otel-collector": {
+      "day_bytes": 100000000
+    }
+  },
+  "targets": {
+    "grafana-otlp-logs": {
+      "enabled": false,
+      "kind": "log",
+      "protocol": "otlp_proto",
+      "budget": "grafana-logs",
+      "url_env": "GRAFANA_OTLP_URL",
+      "byte_multiplier": 2,
+      "basic": {
+        "user_env": "GRAFANA_OTLP_USER",
+        "token_env": "GRAFANA_OTLP_TOKEN"
+      },
+      "suffix": "/v1/logs"
+    },
+    "axiom-otlp-logs": {
+      "enabled": false,
+      "kind": "log",
+      "protocol": "otlp_proto",
+      "budget": "axiom",
+      "url_env": "AXIOM_OTLP_URL",
+      "byte_multiplier": 2,
+      "headers": {
+        "Authorization": {
+          "env": "AXIOM_TOKEN",
+          "prefix": "Bearer "
+        },
+        "x-axiom-dataset": {
+          "env": "AXIOM_LOGS_DATASET",
+          "prefix": ""
+        }
+      },
+      "suffix": "/v1/logs"
+    },
+    "newrelic-logs": {
+      "enabled": false,
+      "kind": "log",
+      "protocol": "otlp_proto",
+      "budget": "newrelic",
+      "url_env": "NEW_RELIC_OTLP_URL",
+      "byte_multiplier": 2,
+      "headers": {
+        "api-key": {
+          "env": "NEW_RELIC_KEY",
+          "prefix": ""
+        }
+      },
+      "suffix": "/v1/logs"
+    },
+    "honeycomb-logs": {
+      "enabled": false,
+      "kind": "log",
+      "protocol": "otlp_proto",
+      "budget": "honeycomb-events",
+      "url_env": "HONEYCOMB_OTLP_URL",
+      "byte_multiplier": 2,
+      "headers": {
+        "x-honeycomb-team": {
+          "env": "HONEYCOMB_KEY",
+          "prefix": ""
+        }
+      },
+      "suffix": "/v1/logs"
+    },
+    "betterstack-logs": {
+      "enabled": false,
+      "kind": "log",
+      "protocol": "otlp_proto",
+      "budget": "betterstack",
+      "url_env": "BETTERSTACK_OTLP_URL",
+      "byte_multiplier": 2,
+      "headers": {
+        "Authorization": {
+          "env": "BETTERSTACK_TOKEN",
+          "prefix": "Bearer "
+        }
+      },
+      "suffix": "/v1/logs"
+    },
+    "cribl-otlp-logs": {
+      "enabled": false,
+      "kind": "log",
+      "protocol": "otlp_proto",
+      "budget": "cribl",
+      "url_env": "CRIBL_OTLP_URL",
+      "byte_multiplier": 2,
+      "headers": {
+        "Authorization": {
+          "env": "CRIBL_OTLP_TOKEN",
+          "prefix": "Bearer "
+        }
+      },
+      "suffix": "/v1/logs"
+    },
+    "grafana-otlp-metrics": {
+      "enabled": false,
+      "kind": "metric",
+      "protocol": "otlp_proto",
+      "budget": "grafana-metrics",
+      "url_env": "GRAFANA_OTLP_URL",
+      "byte_multiplier": 2,
+      "basic": {
+        "user_env": "GRAFANA_OTLP_USER",
+        "token_env": "GRAFANA_OTLP_TOKEN"
+      },
+      "suffix": "/v1/metrics"
+    },
+    "axiom-otlp-metrics": {
+      "enabled": false,
+      "kind": "metric",
+      "protocol": "otlp_proto",
+      "budget": "axiom",
+      "url_env": "AXIOM_OTLP_URL",
+      "byte_multiplier": 2,
+      "headers": {
+        "Authorization": {
+          "env": "AXIOM_TOKEN",
+          "prefix": "Bearer "
+        },
+        "x-axiom-metrics-dataset": {
+          "env": "AXIOM_METRICS_DATASET",
+          "prefix": ""
+        }
+      },
+      "suffix": "/v1/metrics"
+    },
+    "newrelic-metrics": {
+      "enabled": false,
+      "kind": "metric",
+      "protocol": "otlp_proto",
+      "budget": "newrelic",
+      "url_env": "NEW_RELIC_OTLP_URL",
+      "byte_multiplier": 2,
+      "headers": {
+        "api-key": {
+          "env": "NEW_RELIC_KEY",
+          "prefix": ""
+        }
+      },
+      "suffix": "/v1/metrics"
+    },
+    "honeycomb-metrics": {
+      "enabled": false,
+      "kind": "metric",
+      "protocol": "otlp_proto",
+      "budget": "honeycomb-metrics",
+      "url_env": "HONEYCOMB_OTLP_URL",
+      "byte_multiplier": 2,
+      "headers": {
+        "x-honeycomb-team": {
+          "env": "HONEYCOMB_KEY",
+          "prefix": ""
+        },
+        "x-honeycomb-dataset": {
+          "env": "HONEYCOMB_METRICS_DATASET",
+          "prefix": ""
+        }
+      },
+      "suffix": "/v1/metrics"
+    },
+    "betterstack-metrics": {
+      "enabled": false,
+      "kind": "metric",
+      "protocol": "otlp_proto",
+      "budget": "betterstack",
+      "url_env": "BETTERSTACK_OTLP_URL",
+      "byte_multiplier": 2,
+      "headers": {
+        "Authorization": {
+          "env": "BETTERSTACK_TOKEN",
+          "prefix": "Bearer "
+        }
+      },
+      "suffix": "/v1/metrics"
+    },
+    "cribl-otlp-metrics": {
+      "enabled": false,
+      "kind": "metric",
+      "protocol": "otlp_proto",
+      "budget": "cribl",
+      "url_env": "CRIBL_OTLP_URL",
+      "byte_multiplier": 2,
+      "headers": {
+        "Authorization": {
+          "env": "CRIBL_OTLP_TOKEN",
+          "prefix": "Bearer "
+        }
+      },
+      "suffix": "/v1/metrics"
+    },
+    "grafana-otlp-traces": {
+      "enabled": false,
+      "kind": "trace",
+      "protocol": "otlp_proto",
+      "budget": "grafana-traces",
+      "url_env": "GRAFANA_OTLP_URL",
+      "byte_multiplier": 2,
+      "basic": {
+        "user_env": "GRAFANA_OTLP_USER",
+        "token_env": "GRAFANA_OTLP_TOKEN"
+      },
+      "suffix": "/v1/traces"
+    },
+    "axiom-otlp-traces": {
+      "enabled": false,
+      "kind": "trace",
+      "protocol": "otlp_proto",
+      "budget": "axiom",
+      "url_env": "AXIOM_OTLP_URL",
+      "byte_multiplier": 2,
+      "headers": {
+        "Authorization": {
+          "env": "AXIOM_TOKEN",
+          "prefix": "Bearer "
+        },
+        "x-axiom-dataset": {
+          "env": "AXIOM_TRACES_DATASET",
+          "prefix": ""
+        }
+      },
+      "suffix": "/v1/traces"
+    },
+    "newrelic-traces": {
+      "enabled": false,
+      "kind": "trace",
+      "protocol": "otlp_proto",
+      "budget": "newrelic",
+      "url_env": "NEW_RELIC_OTLP_URL",
+      "byte_multiplier": 2,
+      "headers": {
+        "api-key": {
+          "env": "NEW_RELIC_KEY",
+          "prefix": ""
+        }
+      },
+      "suffix": "/v1/traces"
+    },
+    "honeycomb-traces": {
+      "enabled": false,
+      "kind": "trace",
+      "protocol": "otlp_proto",
+      "budget": "honeycomb-events",
+      "url_env": "HONEYCOMB_OTLP_URL",
+      "byte_multiplier": 2,
+      "headers": {
+        "x-honeycomb-team": {
+          "env": "HONEYCOMB_KEY",
+          "prefix": ""
+        }
+      },
+      "suffix": "/v1/traces"
+    },
+    "betterstack-traces": {
+      "enabled": false,
+      "kind": "trace",
+      "protocol": "otlp_proto",
+      "budget": "betterstack",
+      "url_env": "BETTERSTACK_OTLP_URL",
+      "byte_multiplier": 2,
+      "headers": {
+        "Authorization": {
+          "env": "BETTERSTACK_TOKEN",
+          "prefix": "Bearer "
+        }
+      },
+      "suffix": "/v1/traces"
+    },
+    "cribl-otlp-traces": {
+      "enabled": false,
+      "kind": "trace",
+      "protocol": "otlp_proto",
+      "budget": "cribl",
+      "url_env": "CRIBL_OTLP_URL",
+      "byte_multiplier": 2,
+      "headers": {
+        "Authorization": {
+          "env": "CRIBL_OTLP_TOKEN",
+          "prefix": "Bearer "
+        }
+      },
+      "suffix": "/v1/traces"
+    },
+    "grafana-loki": {
+      "enabled": false,
+      "kind": "log",
+      "protocol": "loki",
+      "budget": "grafana-logs",
+      "url_env": "GRAFANA_LOKI_URL",
+      "byte_multiplier": 2,
+      "basic": {
+        "user_env": "GRAFANA_LOKI_USER",
+        "token_env": "GRAFANA_LOKI_TOKEN"
+      }
+    },
+    "grafana-prometheus": {
+      "enabled": false,
+      "kind": "metric",
+      "protocol": "prometheus",
+      "budget": "grafana-metrics",
+      "url_env": "GRAFANA_PROM_URL",
+      "byte_multiplier": 2,
+      "basic": {
+        "user_env": "GRAFANA_PROM_USER",
+        "token_env": "GRAFANA_PROM_TOKEN"
+      }
+    },
+    "cribl-loki": {
+      "enabled": false,
+      "kind": "log",
+      "protocol": "loki_proto",
+      "budget": "cribl",
+      "url_env": "CRIBL_LOKI_URL",
+      "byte_multiplier": 2,
+      "headers": {
+        "Authorization": {
+          "env": "CRIBL_LOKI_TOKEN",
+          "prefix": "Bearer "
+        }
+      }
+    },
+    "cribl-prometheus": {
+      "enabled": false,
+      "kind": "metric",
+      "protocol": "prometheus",
+      "budget": "cribl",
+      "url_env": "CRIBL_PROM_URL",
+      "byte_multiplier": 2,
+      "headers": {
+        "Authorization": {
+          "env": "CRIBL_PROM_TOKEN",
+          "prefix": "Bearer "
+        }
+      }
+    },
+    "axiom-hec": {
+      "enabled": false,
+      "kind": "log",
+      "protocol": "hec",
+      "budget": "axiom",
+      "url_env": "AXIOM_HEC_URL",
+      "byte_multiplier": 2,
+      "headers": {
+        "Authorization": {
+          "env": "AXIOM_HEC_TOKEN",
+          "prefix": "Splunk "
+        }
+      }
+    },
+    "cribl-hec": {
+      "enabled": false,
+      "kind": "log",
+      "protocol": "hec",
+      "budget": "cribl",
+      "url_env": "CRIBL_HEC_URL",
+      "byte_multiplier": 2,
+      "headers": {
+        "Authorization": {
+          "env": "CRIBL_HEC_TOKEN",
+          "prefix": "Splunk "
+        }
+      }
+    },
+    "splunk-hec": {
+      "enabled": false,
+      "kind": "log",
+      "protocol": "hec",
+      "budget": "splunk-free",
+      "url_env": "SPLUNK_HEC_URL",
+      "byte_multiplier": 2,
+      "headers": {
+        "Authorization": {
+          "env": "SPLUNK_HEC_TOKEN",
+          "prefix": "Splunk "
+        }
+      }
+    },
+    "alloy-hec": {
+      "enabled": false,
+      "kind": "log",
+      "protocol": "hec",
+      "budget": "alloy",
+      "url_env": "ALLOY_HEC_URL",
+      "byte_multiplier": 2,
+      "headers": {
+        "Authorization": {
+          "env": "ALLOY_HEC_TOKEN",
+          "prefix": "Splunk "
+        }
+      }
+    },
+    "collector-hec": {
+      "enabled": false,
+      "kind": "log",
+      "protocol": "hec",
+      "budget": "otel-collector",
+      "url_env": "COLLECTOR_HEC_URL",
+      "byte_multiplier": 2,
+      "headers": {
+        "Authorization": {
+          "env": "COLLECTOR_HEC_TOKEN",
+          "prefix": "Splunk "
+        }
+      }
+    },
+    "betterstack-http": {
+      "enabled": false,
+      "kind": "log",
+      "protocol": "http_json",
+      "budget": "betterstack",
+      "url_env": "BETTERSTACK_HTTP_URL",
+      "byte_multiplier": 2,
+      "headers": {
+        "Authorization": {
+          "env": "BETTERSTACK_HTTP_TOKEN",
+          "prefix": "Bearer "
+        }
+      }
+    }
+  }
+}

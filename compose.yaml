@@ -1,0 +1,17 @@
+services:
+  relay:
+    build: .
+    env_file: .env
+    environment:
+      RELAY_CONFIG: /config/policy.json
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./config/policy.local.json:/config/policy.json:ro
+      - ledger:/state
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: "no"
+volumes:
+  ledger:

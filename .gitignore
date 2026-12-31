@@ -1,0 +1,8 @@
+.env
+*.sqlite3*
+__pycache__/
+*.pyc
+config/policy.local.json
+infra/.terraform/
+*.tfstate*
+*.tfvars
